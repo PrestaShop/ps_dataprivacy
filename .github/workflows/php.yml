@@ -1,56 +1,41 @@
 name: PHP tests
 on: [push, pull_request]
 jobs:
-    # Check there is no syntax errors in the project
-    php-linter:
-      name: PHP Syntax check 5.6 => 8.1
-      runs-on: ubuntu-latest
-      steps:
-        - name: Checkout
-          uses: actions/checkout@v2.0.0
+  # Check there is no syntax errors in the project
+  php-linter:
+    name: PHP Syntax check 5.6 => 8.1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2.0.0
 
-        - name: PHP syntax checker 5.6
-          uses: prestashop/github-action-php-lint/5.6@master
+      - name: PHP syntax checker 5.6
+        uses: prestashop/github-action-php-lint/5.6@master
 
-        - name: PHP syntax checker 7.2
-          uses: prestashop/github-action-php-lint/7.2@master
+      - name: PHP syntax checker 7.2
+        uses: prestashop/github-action-php-lint/7.2@master
 
-        - name: PHP syntax checker 7.3
-          uses: prestashop/github-action-php-lint/7.3@master
+      - name: PHP syntax checker 7.3
+        uses: prestashop/github-action-php-lint/7.3@master
 
-        - name: PHP syntax checker 7.4
-          uses: prestashop/github-action-php-lint/7.4@master
+      - name: PHP syntax checker 7.4
+        uses: prestashop/github-action-php-lint/7.4@master
 
-        - name: PHP syntax checker 8.0
-          uses: prestashop/github-action-php-lint/8.0@master
+      - name: PHP syntax checker 8.0
+        uses: prestashop/github-action-php-lint/8.0@master
 
-        - name: PHP syntax checker 8.1
-          uses: prestashop/github-action-php-lint/8.1@master
+      - name: PHP syntax checker 8.1
+        uses: prestashop/github-action-php-lint/8.1@master
 
-    # Check the PHP code follow the coding standards
-    php-cs-fixer:
-        name: PHP-CS-Fixer
-        runs-on: ubuntu-latest
-        steps:
-            - name: Setup PHP
-              uses: shivammathur/setup-php@v2
-              with:
-                php-version: '7.4'
-
-            - name: Checkout
-              uses: actions/checkout@v2.0.0
-
-            - name: Cache dependencies
-              uses: actions/cache@v2
-              with:
-                path: vendor
-                key: php-${{ hashFiles('composer.lock') }}
-
-            - name: Install dependencies
-              run: composer install
-
-            - name: Run PHP-CS-Fixer
-              run: ./vendor/bin/php-cs-fixer fix --dry-run --diff --using-cache=no --diff-format udiff
+  # Check the PHP code follow the coding standards
+  php-cs-fixer:
+    name: PHP-CS-Fixer
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run PHP-CS-Fixer
+        uses: PrestaShop/.github/.github/actions/php-ci/php-cs@master
+        with:
+          php-version: '7.4'
 
   # Run PHPStan against the module (PHP 7.4 – PS 8.2)
   phpstan-74-81:
