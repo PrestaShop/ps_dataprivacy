@@ -52,7 +52,7 @@ class Ps_Dataprivacy extends Module
             'Modules.Dataprivacy.Admin'
         );
 
-        $this->ps_versions_compliancy = ['min' => '1.7.2.0', 'max' => _PS_VERSION_];
+        $this->ps_versions_compliancy = ['min' => '8.2.0', 'max' => _PS_VERSION_];
     }
 
     public function install()

@@ -6,7 +6,7 @@ Reassure your customers, display a short notice to let them know you care about 
 
 ## Compatibility
 
-PrestaShop: `1.7.2.0` or later
+PrestaShop: `8.2.0` or later
 
 ## Multistore compatibility
 
